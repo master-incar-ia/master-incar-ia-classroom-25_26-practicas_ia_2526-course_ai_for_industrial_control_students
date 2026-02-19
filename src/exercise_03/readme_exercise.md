@@ -1,138 +1,39 @@
 
-# Exercise 1: Learn a linear function with PyTorch
 
-## Objective
+# Ejercicio 03 — Aprender una función sinusoidal con PyTorch
 
-Estimation of a unknown function by a machine learning model
+## Resumen
 
-## Task Formalization
+Queremos que una red neuronal aprenda una función seno con ruido. Usamos PyTorch y medimos si el modelo aprende bien usando MSE, MAE y R² en train, validación y test.
 
-Write your answer here
+## Problema
 
-### Task Formalization (Inference)
+Tenemos datos (x, y) donde y es una función seno de x más ruido. El objetivo es que la red aprenda a predecir y a partir de x. Usamos MSE como principal métrica.
 
-Write your answer here
-### Task Formalization (Training)
+## Datos
 
-Write your answer here
+El dataset se genera con x en [0, 100] y y = 100*sin(8πx/100) + 2 + ruido. Se divide en train, validación y test. Normalizamos x usando la media y desviación estándar del train. Los parámetros de la normalización se guardan para usarlos después. No se normaliza y.
 
-## Evaluation metrics
+## Modelo
 
-Write your answer here
+Usamos una red neuronal (MLP) con varias capas ocultas (por ejemplo, 3 capas de 16 neuronas). La salida es de una dimensión y no tiene activación. Usamos MSE como función de pérdida porque es lo que queremos minimizar.
 
-## Data Considerations
+## Entrenamiento
 
-### Dataset description
+Entrenamos con Adam, learning rate 0.001, batch size 10, durante 100 épocas. Guardamos el modelo con mejor resultado en validación. Si la pérdida no baja, revisamos la normalización, el learning rate o la arquitectura.
 
-Write your answer here
+## Evaluación
 
-### Data preparation and preprocessing
+Miramos el MSE, MAE y R² en train, validación y test. También vemos gráficas de la función aprendida y de los puntos predichos vs reales. Si el modelo generaliza bien, el MSE en validación y test será parecido al de train y las gráficas mostrarán que la predicción sigue la tendencia de los datos, aunque no acierte los picos exactos por el ruido.
 
-Write your answer here
+## Mejoras posibles
 
-### Data augmentation
+Si el modelo sobreajusta, se puede usar regularización (weight decay, Dropout) o reducir la capacidad. Si no aprende bien, se puede probar con una red más grande, más épocas o revisar la normalización.
 
-Write your answer here
+## Diferencias con el modelo anterior
 
-## Model Considerations
+Este modelo tiene más capas y más neuronas que el anterior, así puede aprender funciones más complejas como el seno. También normalizamos solo usando el train y guardamos los parámetros para usarlos después.
 
-Write your answer here
+## ¿Generaliza bien?
 
-### Suitable Loss Functions
-
-Write your answer here
-
-### Selected Loss Function
-
-Write your answer here
-
-### Possible architectures
-
-Write your answer here
-
-### Last layer activation
-
-Write your answer here
-
-### Other Considerations
-
-Write your answer here
-
-## Training
-
-Write your answer here
-
-### Training hyperparameters
-
-Write your answer here
-
-### Loss function graph
-
-![image](../../outs/exercise_03/loss_plot.png)
-
-### Discussion of the training process
-
-Write your answer here
-
-## Evaluation
-
-### Evaluation metrics
-
-Write your answer here
-
-![image](../../outs/exercise_03/train_regression_plot.png)
-
-![image](../../outs/exercise_03/validation_regression_plot.png)
-
-![image](../../outs/exercise_03/test_regression_plot.png)
-
-Metrics for each dataset is depicted: 
-
-![image](../../outs/exercise_03/metrics.png)
-
-### Evaluation results
-
-Here you have examples of evaluation results for train, validation and test sets.
-
-Example for train set:
-
-![image](../../outs/exercise_03/train_data_points_plot.png)
-
-
-Example for validation set:
-
-![image](../../outs/exercise_03/validation_data_points_plot.png)
-
-
-Example for test set:
-
-![image](../../outs/exercise_03/test_data_points_plot.png)
-
-
-### Discussion of the results
-
-How the model solves the problem?
-Is there overfitting, underfitting or any other issues? 
-How can we improve the model?
-How this model will generalize to new data?
-
-## Design Feedback loops
-
-Describe the process you have followed to improve the model and the evolution of performance of the model during the process.
-
-You can include a table stating the chanched parameters and the obtained results after the process.
-
-
-## Questions
-
-Pleaser answer the following questions. Include graphs if necessary. Store the graphs in the `outs/exercise_03` folder.
-
-### Which are the differences you found between previous model and this one?
-
-### Does the model generalizes well to new data?
-
-
-
-
-
-
+Sí, el modelo generaliza bien si el MSE en test y validación es parecido y bajo. Si el MSE de test es mucho mayor, hay sobreajuste. Si todos los MSE son altos, hay subajuste y hay que mejorar el modelo.

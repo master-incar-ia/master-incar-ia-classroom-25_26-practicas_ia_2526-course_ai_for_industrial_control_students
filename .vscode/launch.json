@@ -19,32 +19,47 @@
             "console": "integratedTerminal"
         },
         {
-            "name": "exercise_01.dataset",
+            "name": "exercise_04.dataset",
             "type": "debugpy",
             "request": "launch",
-            "module": "src.exercise_01.dataset",
+            "module": "src.exercise_04.dataset",
             "console": "integratedTerminal"
         },
         {
-            "name": "exercise_01.train",
+            "name": "exercise_04.train",
             "type": "debugpy",
             "request": "launch",
-            "module": "src.exercise_01.train",
+            "module": "src.exercise_04.train",
             "console": "integratedTerminal"
         },
         {
-            "name": "exercise_01.model",
+            "name": "exercise_04.model",
             "type": "debugpy",
             "request": "launch",
-            "module": "src.exercise_01.model",
+            "module": "src.exercise_04.model",
             "console": "integratedTerminal"
         },
         {
-            "name": "exercise_01.evaluate",
+            "name": "exercise_04.evaluate",
             "type": "debugpy",
             "request": "launch",
-            "module": "src.exercise_01.evaluate",
+            "module": "src.exercise_04.evaluate",
             "console": "integratedTerminal"
         },
-         ]
+        {
+            "name": "exercise_04: Full Pipeline Script",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/exercise_04/run_pipeline.py",
+            "console": "integratedTerminal"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "exercise_04: Full Pipeline (Sequential)",
+            "configurations": [
+                "exercise_04: Full Pipeline Script"
+            ]
+        }
+    ]
 }
